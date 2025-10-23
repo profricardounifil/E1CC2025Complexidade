@@ -1,7 +1,8 @@
 import java.util.Scanner;
 
 public class GerenciarVetor {
-    Integer vetor [] = new Integer[5]; //[null, null]
+    Integer vetor [] = new Integer[10];
+    int aux;//[null, null]
 
 
     public void preencherVetor() {
@@ -12,8 +13,7 @@ public class GerenciarVetor {
         }
     }
 
-    public void ordenarCrescente() {
-        int aux;
+    public void bubbleSort() {
         boolean trocas;
         for (int j = 1; j < this.vetor.length; j++) {
             trocas = false;
@@ -30,6 +30,21 @@ public class GerenciarVetor {
             }
         }
 
+    }
+
+    public void insertionSort() {
+        for (int i = 1; i < this.vetor.length; i++) {
+            if(this.vetor[i] < this.vetor[i-1]) {
+                for (int j = i; j > 0 ; j--) {
+                    aux = this.vetor[j];
+                    this.vetor[j] = this.vetor[j-1];
+                    this.vetor[j-1] = aux;
+                    if(j == 1 || this.vetor[j-1] > this.vetor[j-2]) {
+                        break;
+                    }
+                }
+            }
+        }
     }
 
     public void exibirVetor() {
